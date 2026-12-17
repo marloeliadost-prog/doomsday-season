@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#171729">
   <meta name="description" content="Untis: ein Block-Breaker-Spiel mit 2.000 Levels, wechselnden Bossen, eigenen Bildern und freischaltbaren Designs.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='20' width='54' height='24' rx='12' fill='%239b8cff' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
   <title>Untis – Block Breaker mit 2.000 Leveln</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -358,6 +361,60 @@
     @media (prefers-reduced-motion:reduce) {
       body,body::before,body::after,*,*::before,*::after { animation:none!important;transition:none!important;scroll-behavior:auto!important; }
     }
+  
+    /* ===== Design-Ebene 2.0: ruhige Glasflächen, Season-Akzentfarbe, klare Typografie ===== */
+    :root { --accent:#9b8cff; --accent-2:#3ad0ff; --bg-0:#0a0b14; --bg-1:#191a30; --ink:#f3f5f8; --muted:#a9b0bd; --line:rgba(255,255,255,.11); --surface:rgba(13,15,22,.82); --field:rgba(255,255,255,.055); --display:"Chakra Petch","Manrope",sans-serif; }
+    body { font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:radial-gradient(120% 85% at 50% 0%,var(--bg-1),var(--bg-0) 72%); }
+    body::before { background:radial-gradient(circle at 18% 24%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 30%),radial-gradient(circle at 82% 76%,color-mix(in srgb,var(--accent-2) 13%,transparent),transparent 32%); }
+    body::after { opacity:.35; }
+    body[data-season="doomsday"]::before { inset:0; animation:none; background:linear-gradient(180deg,rgba(2,8,5,.55),rgba(2,8,5,.9)),var(--season-image) center/cover no-repeat; }
+    .panel { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:26px 22px; backdrop-filter:blur(18px) saturate(1.2); box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06); scrollbar-width:thin; scrollbar-color:color-mix(in srgb,var(--accent) 55%,transparent) transparent; }
+    .panel h2,#finish-panel h2 { font-family:var(--display); font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:19px; color:var(--ink); text-shadow:none; }
+    #menu h1 { font-family:var(--display); font-weight:700; letter-spacing:.16em; margin-right:-.16em; color:transparent; background:linear-gradient(180deg,#fff 20%,var(--accent)); -webkit-background-clip:text; background-clip:text; text-shadow:none; animation:none; filter:drop-shadow(0 6px 22px color-mix(in srgb,var(--accent) 45%,transparent)); }
+    .subtitle,.small-note,.local-note { color:var(--muted); }
+    .subtitle { font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+    .field-label { color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    #player-name,#account-panel input,#quiz-panel input:not([type=checkbox]),#quiz-panel select,.panel select,.panel textarea,#duel-panel input { background:var(--field); border:1px solid var(--line); border-radius:12px; color:var(--ink); }
+    .panel select option { background:#12141c; color:var(--ink); }
+    #player-name:focus,.panel input:focus,.panel select:focus,.panel textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent); }
+    .menu-btn { font-family:var(--display); font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#07090d; border-radius:13px; background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 82%,#fff),var(--accent)); background-size:auto; animation:none; box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.5); text-shadow:none; }
+    #menu-play { min-height:56px; font-size:18px; }
+    .secondary-btn { background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--ink); border-radius:12px; font-weight:700; }
+    .secondary-btn:hover:not(:disabled) { background:rgba(255,255,255,.11); border-color:color-mix(in srgb,var(--accent) 60%,transparent); }
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .stat-chip,#settings-card,.leaderboard,.hint-box { background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:14px; color:var(--muted); }
+    .stat-chip strong { display:block; font-family:var(--display); font-size:19px; color:var(--accent); font-variant-numeric:tabular-nums; }
+    #settings-card h2 { font-size:11px; letter-spacing:.12em; color:var(--muted); }
+    input[type=checkbox],input[type=range] { accent-color:var(--accent); }
+    #season-banner { display:grid; gap:2px; text-align:left; padding:13px 15px; border-radius:14px; border:1px solid color-mix(in srgb,var(--accent) 45%,transparent); background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 16%,transparent),rgba(255,255,255,.03)); color:var(--muted); font-size:12px; }
+    #season-banner small { color:var(--accent); font-weight:800; letter-spacing:.14em; text-transform:uppercase; font-size:10px; }
+    #season-banner strong { font-family:var(--display); font-size:19px; letter-spacing:.05em; text-transform:uppercase; color:var(--ink); }
+    .shop-tabs { grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding:4px; top:0; border:1px solid var(--line); border-radius:13px; background:#10121a; }
+    .shop-tabs button { border:0; background:transparent; border-radius:9px; font-size:11px; padding:9px 2px; }
+    .shop-tabs button.active { background:var(--accent); border-color:transparent; color:#07090d; }
+    .shop-item { background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:14px; }
+    .shop-item.owned { border-color:color-mix(in srgb,var(--accent) 55%,transparent); }
+    .season-shop-head { display:grid; gap:3px; text-align:left; margin:4px 0 12px; padding:14px 15px; border-radius:14px; border:1px solid color-mix(in srgb,var(--accent) 45%,transparent); background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 18%,transparent),rgba(255,255,255,.03)); }
+    .season-shop-head strong { font-family:var(--display); font-size:18px; letter-spacing:.05em; text-transform:uppercase; }
+    .season-shop-head span { color:var(--muted); font-size:12px; }
+    .season-group-title { margin:16px 0 8px; text-align:left; font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+    .season-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .season-grid .shop-item { display:grid; gap:7px; align-content:start; padding:11px; font-size:12px; text-align:center; }
+    .season-grid .shop-item button { width:100%; padding:9px 6px; font-size:12px; }
+    .season-calendar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+    .season-cell { display:grid; gap:2px; padding:9px 8px; border-radius:11px; border:1px solid var(--line); text-align:left; opacity:.72; }
+    .season-cell.active { opacity:1; border-color:var(--cell-accent); box-shadow:0 0 0 1px var(--cell-accent),0 6px 20px rgba(0,0,0,.4); }
+    .season-cell small { font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--cell-accent); font-weight:800; }
+    .season-cell strong { font-size:11px; line-height:1.2; color:#fff; }
+    .quiz-options button { background:var(--field); border:1px solid var(--line); border-radius:12px; color:var(--ink); }
+    .quiz-options button.correct { border-color:#4fe08a; background:rgba(79,224,138,.16); opacity:1; }
+    .quiz-options button.wrong { border-color:#ff6b6b; background:rgba(255,107,107,.16); opacity:1; }
+    .quiz-progress { color:var(--accent); font-weight:800; letter-spacing:.1em; text-transform:uppercase; font-size:11px; }
+    .quiz-consent { border-color:var(--line); background:rgba(255,255,255,.04); color:var(--muted); border-radius:12px; }
+    .quiz-ai-btn { width:100%; margin:6px 0; }
+    .quiz-ai-box { margin:6px 0 10px; padding:12px 13px; border-radius:12px; border:1px solid color-mix(in srgb,var(--accent) 40%,transparent); background:color-mix(in srgb,var(--accent) 9%,transparent); color:var(--ink); font-size:14px; line-height:1.55; text-align:left; white-space:pre-wrap; }
+    #quiz-result h3 { color:var(--ink); font-family:var(--display); letter-spacing:.05em; text-transform:uppercase; }
+    @media (max-width:390px) { .season-calendar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   </style>
 </head>
 <body>
@@ -377,7 +434,7 @@
       <button class="secondary-btn" id="transfer-open" type="button">Spielstand</button>
     </div>
     <div class="menu-extra-grid">
-      <button class="secondary-btn" id="quiz-open" type="button">Lern-Quiz</button>
+      <button class="secondary-btn" id="quiz-open" type="button">KI-Lern-Quiz</button>
       <button class="secondary-btn" id="account-open" type="button">Konto &amp; Cloud</button>
     </div>
     <div class="stats-strip">
@@ -413,12 +470,14 @@
     <p class="subtitle">Gib deine erspielten Punkte für Designs und Extras aus.</p>
     <div id="shop-balance-panel"></div>
     <nav class="shop-tabs" aria-label="Shop-Kategorien">
-      <button class="secondary-btn shop-tab-button active" type="button" data-shop-tab="paddles">Schläger</button>
+      <button class="secondary-btn shop-tab-button active" type="button" data-shop-tab="season">Season</button>
+      <button class="secondary-btn shop-tab-button" type="button" data-shop-tab="paddles">Schläger</button>
       <button class="secondary-btn shop-tab-button" type="button" data-shop-tab="balls">Bälle</button>
       <button class="secondary-btn shop-tab-button" type="button" data-shop-tab="effects">Effekte</button>
       <button class="secondary-btn shop-tab-button" type="button" data-shop-tab="helps">Hilfen</button>
     </nav>
-    <section class="shop-section" data-shop-section="paddles"><h3 class="shop-section-title">Schläger-Designs</h3><div id="shop-list-wrap"><div id="shop-list"></div></div></section>
+    <section class="shop-section" data-shop-section="season"><div id="shop-season"></div></section>
+    <section class="shop-section" data-shop-section="paddles" hidden><h3 class="shop-section-title">Schläger-Designs</h3><div id="shop-list-wrap"><div id="shop-list"></div></div></section>
     <section class="shop-section" data-shop-section="balls" hidden><h3 class="shop-section-title">Spezialbälle</h3><div id="ball-shop-list"></div></section>
     <section class="shop-section" data-shop-section="effects" hidden><h3 class="shop-section-title">Effekte und Sets</h3><div id="shop-effects"></div><div id="shop-extras"></div></section>
     <section class="shop-section" data-shop-section="helps" hidden><h3 class="shop-section-title">Spielhilfen</h3><div id="shop-helps"></div></section>
@@ -480,7 +539,7 @@
     <div class="panel-actions"><button class="secondary-btn" id="account-signout" type="button" disabled>Abmelden</button><button class="secondary-btn" id="account-close" type="button">Zurück</button></div>
   </div>
   <div id="quiz-panel" class="panel" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">Lern-Quiz für Tests</h2>
+    <h2 id="quiz-title">KI-Lern-Quiz</h2>
     <p class="small-note">Wähle Fach und Klasse. Ein Foto ist optional. Eine Runde hat 10 Fragen.</p>
     <div id="quiz-setup">
       <label class="field-label" for="quiz-subject">Fach</label>
@@ -506,6 +565,8 @@
       <h3 id="quiz-question"></h3>
       <div id="quiz-options" class="quiz-options"></div>
       <p id="quiz-feedback" class="small-note" role="status"></p>
+      <button class="secondary-btn quiz-ai-btn" id="quiz-explain" type="button" hidden>KI-Erklärung</button>
+      <p id="quiz-tutor" class="quiz-ai-box" role="status" hidden></p>
       <button class="secondary-btn quiz-report" id="quiz-report" type="button">Frage melden</button>
       <div class="quiz-jokers"><button class="secondary-btn" id="quiz-fifty" type="button"></button><button class="secondary-btn" id="quiz-skip" type="button"></button></div>
       <button class="menu-btn" id="quiz-next" type="button" hidden>Weiter</button>
@@ -513,6 +574,8 @@
     <div id="quiz-result" hidden>
       <h3>Runde beendet</h3>
       <p id="quiz-result-text"></p>
+      <button class="menu-btn quiz-ai-btn" id="quiz-coach" type="button">KI-Lerntipps holen</button>
+      <p id="quiz-coach-text" class="quiz-ai-box" role="status" hidden></p>
       <button class="secondary-btn" id="quiz-again" type="button">Neue Runde</button>
     </div>
     <div class="panel-actions"><button class="secondary-btn" id="quiz-close" type="button">Zurück</button></div>
@@ -1133,7 +1196,7 @@
       const data=await quizRequest({action:'report',...quizContext(),question:q.question});
       if(!data.ok)throw new Error('Die Meldung konnte nicht gesendet werden.');
       button.textContent='Gemeldet – danke';
-      $('quiz-feedback').textContent='Danke. Die Frage wurde ohne deinen Namen gespeichert. Wenn dich etwas daran beunruhigt, sprich bitte mit einer erwachsenen Vertrauensperson.';
+      $('quiz-feedback').textContent='Danke für die Meldung. Wenn dich etwas daran beunruhigt, sprich bitte mit einer erwachsenen Vertrauensperson.';
     } catch(error) {
       button.disabled=false;button.textContent='Frage melden';
       $('quiz-feedback').textContent=error.message||'Die Meldung konnte nicht gesendet werden.';
