@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Projektregeln
+
+- Das Spiel ist eine eigenständige Seite in `public/untis/` (game.html + physics.js, seasons.js, season-art.js); `src/routes/index.tsx` bettet sie nur ein. Warum: der hochgeladene Spielcode bleibt in einer Datei wartbar.
+- KI-Aufrufe des Lern-Quiz laufen nur über `src/routes/api/quiz.ts` → `src/lib/quiz.server.ts`. Warum: der KI-Schlüssel bleibt auf dem Server.
